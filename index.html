@@ -1,323 +1,227 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Follow Us - Creator Support</title>
-    <meta
-      name="description"
-      content="Support creators by subscribing, following, viewing, liking, commenting, reposting, and sharing."
-    />
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <header class="site-header">
-      <nav class="navbar" aria-label="Primary navigation">
-        <a class="logo" href="#home" aria-label="Follow Us home">
-          <span class="logo-mark">FU</span>
-          <span>Follow Us</span>
-        </a>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tech Treasure</title>
+  <style>
+    :root{
+      --primary:#1d4ed8;
+      --primary-active:#1e40af;
+      --primary-glow:#60a5fa;
+      --ink:#111827;
+      --body:#4b5563;
+      --muted:#6b7280;
+      --hairline:#dbe3ef;
+      --hairline-strong:#cbd5e1;
+      --canvas:#f7f9fc;
+      --canvas-deep:#edf2f9;
+      --surface-card:#ffffff;
+      --surface-elevated:#f4f7fb;
+      --radius-md:8px;
+      --radius-lg:12px;
+      --radius-xl:16px;
+    }
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{
+      font-family:Inter,Arial,sans-serif;
+      background:var(--canvas);
+      color:var(--ink);
+      min-height:100vh;
+      position:relative;
+      overflow-x:hidden;
+    }
+    body::before{
+      content:"";
+      position:fixed;
+      inset:-20% auto auto 50%;
+      width:520px;
+      height:520px;
+      transform:translateX(-50%);
+      background:radial-gradient(circle, rgba(96,165,250,.22) 0%, rgba(96,165,250,.1) 34%, rgba(247,249,252,0) 72%);
+      pointer-events:none;
+      z-index:0;
+    }
+    a{text-decoration:none;color:inherit}
 
-        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
-          <span></span>
-          <span></span>
-          <span></span>
-          <span class="sr-only">Menu</span>
-        </button>
+    .navbar{
+      position:relative;
+      z-index:1;
+      background:rgba(255,255,255,.92);
+      border-bottom:1px solid var(--hairline);
+      backdrop-filter:blur(10px);
+    }
+    .nav-inner{
+      max-width:1100px;
+      margin:auto;
+      padding:18px 20px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+    }
+    .logo{
+      font-size:24px;
+      font-weight:600;
+      letter-spacing:-.4px;
+    }
+    .logo span{color:var(--primary)}
+    .nav-toggle{
+      display:none;
+      align-items:center;
+      justify-content:center;
+      width:42px;
+      height:42px;
+      border:1px solid var(--hairline-strong);
+      border-radius:var(--radius-md);
+      background:var(--surface-card);
+      color:var(--ink);
+      font-size:20px;
+      cursor:pointer;
+    }
+    .nav-links{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+    .nav-links a{
+      padding:10px 16px;
+      border-radius:var(--radius-md);
+      background:var(--surface-card);
+      border:1px solid var(--hairline-strong);
+      color:var(--ink);
+      font-size:14px;
+      font-weight:500;
+      transition:background .2s ease,border-color .2s ease;
+    }
+    .nav-links a:hover{
+      background:var(--surface-elevated);
+      border-color:var(--primary);
+    }
+    main{
+      position:relative;
+      z-index:1;
+      max-width:1100px;
+      margin:auto;
+      padding:40px 20px 56px;
+    }
+    .card-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:20px;
+    }
+    .site-card{
+      display:block;
+      background:var(--surface-card);
+      border:1px solid var(--hairline-strong);
+      border-radius:var(--radius-xl);
+      overflow:hidden;
+      transition:transform .2s ease,border-color .2s ease,background .2s ease;
+    }
+    .site-card:hover{
+      transform:translateY(-3px);
+      background:var(--surface-elevated);
+      border-color:var(--primary);
+    }
+    .site-card img{
+      width:64px;
+      height:64px;
+      object-fit:contain;
+      display:block;
+      margin:18px 16px 0;
+      background:transparent;
+      padding:0;
+      border-bottom:none;
+    }
+    .card-body{
+      padding:16px;
+    }
+    .card-title{
+      font-size:18px;
+      font-weight:600;
+      margin-bottom:6px;
+    }
+    .card-link{
+      color:var(--body);
+      font-size:14px;
+      font-weight:500;
+    }
 
-        <div class="nav-links" id="nav-links">
-          <a href="#home">Home</a>
-          <a href="#support-links">Support Links</a>
-          <a href="#giveaway">Giveaway</a>
-          <a href="#participate">Participate</a>
-          <a href="#donate">Donate</a>
-          <a href="#stats">Stats</a>
-          <a href="#share">Share</a>
-        </div>
+    @media(max-width:640px){
+      .nav-inner{
+        flex-wrap:wrap;
+        align-items:center;
+        justify-content:space-between;
+      }
+      .nav-toggle{
+        display:flex;
+      }
+      .nav-links{
+        display:none;
+        width:100%;
+        justify-content:flex-start;
+        flex-direction:column;
+        align-items:stretch;
+        padding-top:8px;
+      }
+      .nav-links.is-open{
+        display:flex;
+      }
+      .nav-links a{
+        width:100%;
+        text-align:center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="logo">Tech <span>Treasure</span></div>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation">☰</button>
+      <nav class="nav-links" id="site-nav">
+        <a href="./index.html">Home</a>
+        <a href="./video-bundle/index.html">Video Bundle</a>
       </nav>
-    </header>
+    </div>
+  </header>
 
-    <main>
-      <section class="hero section-band" id="home">
-        <div class="container hero-grid">
-          <div class="hero-copy">
-            <p class="eyebrow">Creator support campaign</p>
-            <h1>
-              Make most
-              <span class="highlight-word" id="action-word">subscribed</span>
-              <span class="highlight-word green" id="content-word">Channel</span>
-              from India
-            </h1>
-            <p class="hero-subtitle">
-              One click, one view, one comment, and one share can help creators reach more people.
-            </p>
-            <div class="hero-actions">
-              <a class="button primary" href="#support-links">Start Supporting</a>
-              <button class="button secondary" id="hero-share-button" type="button">Share This Website</button>
-            </div>
-            <p class="status-message" id="hero-share-status" aria-live="polite"></p>
-          </div>
-
-          <div class="hero-panel" aria-label="Campaign summary">
-            <h2>Follow. Like. Comment. Share.</h2>
-            <p>
-              Every real action helps the mission grow. No bots, no spam, only real support.
-            </p>
-            <div class="quick-stats">
-              <div>
-                <strong>100K</strong>
-                <span>Goal per platform</span>
-              </div>
-              <div>
-                <strong>Until Aug 15</strong>
-                <span>Challenge window</span>
-              </div>
-            </div>
-          </div>
+  <main>
+    <section class="card-grid">
+      <a class="site-card" href="./video-bundle/index.html">
+        <img src="./assets/link1.jpeg" alt="Video Bundle">
+        <div class="card-body">
+          <div class="card-title">2000+ 2d animated stories BUNDLE !</div>
+          <div class="card-link">Open page</div>
         </div>
-      </section>
+      </a>
+    </section>
+  </main>
 
-      <section class="section-band" id="support-links">
-        <div class="container">
-          <div class="section-heading">
-            <p class="eyebrow">Support Links</p>
-            <h2>Choose a platform and support the mission.</h2>
-            <p>
-              Replace the placeholder links in <code>script.js</code> with your real social links whenever you are ready.
-            </p>
-          </div>
-
-          <div class="support-grid">
-            <article class="support-card">
-              <span class="platform-tag">YouTube</span>
-              <h3>YouTube Channel</h3>
-              <p>Subscribe and support the mission to help make this one of the most subscribed channels.</p>
-              <a class="button card-button" id="youtube-channel-link" href="#" target="_blank" rel="noreferrer">Subscribe Now</a>
-            </article>
-
-            <article class="support-card">
-              <span class="platform-tag">YouTube</span>
-              <h3>YouTube Video</h3>
-              <p>Watch, like, comment, and share to help make this one of the most viewed and liked videos.</p>
-              <a class="button card-button" id="youtube-video-link" href="#" target="_blank" rel="noreferrer">Watch &amp; Like</a>
-            </article>
-
-            <article class="support-card">
-              <span class="platform-tag">YouTube</span>
-              <h3>YouTube Shorts</h3>
-              <p>View, like, comment, and share to help make this one of the most viewed Shorts.</p>
-              <a class="button card-button" id="youtube-shorts-link" href="#" target="_blank" rel="noreferrer">View Shorts</a>
-            </article>
-
-            <article class="support-card">
-              <span class="platform-tag green">Instagram</span>
-              <h3>Instagram Account</h3>
-              <p>Follow and support the mission to help make this one of the most followed Instagram accounts.</p>
-              <a class="button card-button" id="instagram-account-link" href="#" target="_blank" rel="noreferrer">Follow on Instagram</a>
-            </article>
-
-            <article class="support-card">
-              <span class="platform-tag green">Instagram</span>
-              <h3>Instagram Reel</h3>
-              <p>Watch, like, comment, and share to help make this one of the most viewed and liked Reels.</p>
-              <a class="button card-button" id="instagram-reel-link" href="#" target="_blank" rel="noreferrer">Watch Reel</a>
-            </article>
-
-            <article class="support-card">
-              <span class="platform-tag navy">X</span>
-              <h3>X Account</h3>
-              <p>Follow and support the mission to help make this one of the most followed X accounts.</p>
-              <a class="button card-button" id="x-account-link" href="#" target="_blank" rel="noreferrer">Follow on X</a>
-            </article>
-
-            <article class="support-card">
-              <span class="platform-tag navy">X</span>
-              <h3>X Post</h3>
-              <p>Like, comment, repost, and share to help make this one of the most engaged posts.</p>
-              <a class="button card-button" id="x-post-link" href="#" target="_blank" rel="noreferrer">View Post</a>
-            </article>
-          </div>
+   <main>
+    <section class="card-grid">
+      <a class="site-card" href="./video-bundle/index.html">
+        <img src="./assets/link1.jpeg" alt="Video Bundle">
+        <div class="card-body">
+          <div class="card-title">2000+ 2d animated stories BUNDLE !</div>
+          <div class="card-link">Open page</div>
         </div>
-      </section>
+      </a>
+    </section>
+  </main>
 
-      <section class="section-band soft" id="giveaway">
-        <div class="container giveaway-grid">
-          <div>
-            <p class="eyebrow">Prize Giveaway</p>
-            <h2>Creator Support Giveaway</h2>
-            <p>
-              If we reach any one of these goals by 15 August 2026, one lucky supporter will get a chance to win the latest iPhone Pro model available in India.
-            </p>
-            <ul class="goal-list">
-              <li>1 Lakh YouTube subscribers</li>
-              <li>1 Lakh Instagram followers</li>
-              <li>1 Lakh X followers</li>
-            </ul>
-          </div>
+  <script>
+    const navToggle = document.querySelector('.nav-toggle');
+    const siteNav = document.getElementById('site-nav');
 
-          <article class="prize-card">
-            <div class="phone-placeholder" aria-label="Prize placeholder image area">
-              <div class="phone-screen">
-                <span>Prize</span>
-                <strong>iPhone Pro</strong>
-              </div>
-            </div>
-            <div>
-              <p class="eyebrow">Prize</p>
-              <h3>Latest iPhone Pro model available in India</h3>
-              <p>
-                Prize model will be confirmed before winner announcement based on latest official availability in India.
-              </p>
-            </div>
-          </article>
-        </div>
-
-        <div class="container countdown-row">
-          <article class="countdown-card">
-            <span>Challenge Status</span>
-            <strong id="challenge-status">Challenge starts soon</strong>
-          </article>
-          <article class="countdown-card">
-            <span>Days</span>
-            <strong id="countdown-days">00</strong>
-          </article>
-          <article class="countdown-card">
-            <span>Hours</span>
-            <strong id="countdown-hours">00</strong>
-          </article>
-          <article class="countdown-card">
-            <span>Minutes</span>
-            <strong id="countdown-minutes">00</strong>
-          </article>
-          <article class="countdown-card">
-            <span>Seconds</span>
-            <strong id="countdown-seconds">00</strong>
-          </article>
-        </div>
-      </section>
-
-      <section class="section-band" id="participate">
-        <div class="container two-column">
-          <div>
-            <p class="eyebrow">Participate</p>
-            <h2>Participate in the Giveaway</h2>
-            <p>
-              To participate in the giveaway, fill out the official participation form. Make sure your details are correct so we can contact you if you are selected.
-            </p>
-            <a class="button primary large" id="participation-form-link" href="#" target="_blank" rel="noreferrer">Fill Participation Form</a>
-            <p class="small-note">
-              Filling the form is required for giveaway participation. Donation is optional and does not increase winning chances.
-            </p>
-          </div>
-
-          <div class="info-card">
-            <h3>Entry reminder</h3>
-            <p>
-              Support actions help the campaign grow, but the official participation form is required for giveaway entry.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section class="section-band soft" id="donate">
-        <div class="container two-column">
-          <div>
-            <p class="eyebrow">Support</p>
-            <h2>Support the Mission</h2>
-            <p>
-              Please donate so we can run ads, reach more people, get more subscribers, likes, shares, comments, and make this campaign bigger. Even a small donation can help us promote this campaign.
-            </p>
-            <a class="button primary large" id="donation-link" href="#" target="_blank" rel="noreferrer">Donate Now</a>
-          </div>
-
-          <div class="info-card">
-            <h3>Donation note</h3>
-            <p>
-              Donation is completely optional and only supports promotion costs. Donation is not required for giveaway entry and does not increase chances of winning.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section class="section-band" id="stats">
-        <div class="container">
-          <div class="section-heading">
-            <p class="eyebrow">Stats</p>
-            <h2>Real-time statistics using manual values for now.</h2>
-            <p>
-              No fake numbers are shown. Update the manual values in <code>script.js</code>, or later connect secure backend API endpoints.
-            </p>
-          </div>
-          <div class="stats-grid" id="stats-grid"></div>
-        </div>
-      </section>
-
-      <section class="section-band soft">
-        <div class="container">
-          <div class="section-heading">
-            <p class="eyebrow">How You Can Support</p>
-            <h2>Six simple actions can help the campaign move.</h2>
-          </div>
-          <div class="steps-grid">
-            <article class="step-card"><span>01</span><h3>Open the link</h3></article>
-            <article class="step-card"><span>02</span><h3>Subscribe or follow</h3></article>
-            <article class="step-card"><span>03</span><h3>Like the content</h3></article>
-            <article class="step-card"><span>04</span><h3>Comment something positive</h3></article>
-            <article class="step-card"><span>05</span><h3>Share with friends</h3></article>
-            <article class="step-card"><span>06</span><h3>Fill the participation form</h3></article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section-band" id="rules">
-        <div class="container rules-grid">
-          <div>
-            <p class="eyebrow">Rules</p>
-            <h2>Giveaway Rules</h2>
-            <ul class="rules-list">
-              <li>Giveaway is free to enter.</li>
-              <li>No purchase required.</li>
-              <li>Donation is optional.</li>
-              <li>Donation does not increase winning chances.</li>
-              <li>Fill the participation form to enter.</li>
-              <li>Winner will be selected fairly after the campaign ends.</li>
-              <li>Fake accounts, bots, spam comments, or duplicate entries are not allowed.</li>
-              <li>This giveaway is not sponsored, endorsed, or managed by YouTube, Instagram, X, Apple, Razorpay, or any other platform.</li>
-              <li>User must follow the final official rules shown on this website.</li>
-            </ul>
-          </div>
-
-          <div class="official-rules-box">
-            <button class="button secondary" type="button">View Official Rules</button>
-            <p>
-              Placeholder for full official rules, eligibility, privacy notice, and winner announcement process.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section class="section-band share-section" id="share">
-        <div class="container share-box">
-          <div>
-            <p class="eyebrow">Share</p>
-            <h2>Share this website.</h2>
-            <p>Use the share button to invite more supporters.</p>
-          </div>
-          <div>
-            <button class="button primary large" id="share-button" type="button">Share This Website</button>
-            <p class="status-message" id="share-status" aria-live="polite"></p>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="container footer-inner">
-        <p>Made in India | Support creators</p>
-        <p>Not affiliated with YouTube, Instagram, X, Apple, Razorpay, or any other platform.</p>
-      </div>
-    </footer>
-
-    <script src="script.js"></script>
-  </body>
+    if (navToggle && siteNav) {
+      navToggle.addEventListener('click', () => {
+        const isOpen = siteNav.classList.toggle('is-open');
+        navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+    }
+  </script>
+</body>
 </html>

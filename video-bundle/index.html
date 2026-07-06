@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tech Treasure | 2000+ 2D Animated Stories Bundle</title>
+  <link rel="preload" as="image" href="header.png" />
+  <link rel="preload" as="image" href="img2.jpg" />
+
+  <style>
+    :root{
+      --primary:#1d4ed8;
+      --primary-active:#1e40af;
+      --primary-glow:#60a5fa;
+      --ink:#111827;
+      --body:#4b5563;
+      --muted:#6b7280;
+      --hairline:#dbe3ef;
+      --hairline-soft:#eef2f7;
+      --hairline-strong:#cbd5e1;
+      --canvas:#f7f9fc;
+      --canvas-deep:#edf2f9;
+      --surface-card:#ffffff;
+      --surface-elevated:#f4f7fb;
+      --success:#33d17a;
+      --radius-md:8px;
+      --radius-lg:12px;
+      --radius-xl:16px;
+    }
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{
+      font-family:Inter,Arial,sans-serif;
+      background:var(--canvas);
+      color:var(--ink);
+      line-height:1.6;
+      position:relative;
+      overflow-x:hidden;
+    }
+    body::before{
+      content:"";
+      position:fixed;
+      top:-120px;
+      left:50%;
+      width:760px;
+      height:760px;
+      transform:translateX(-50%);
+      background:radial-gradient(circle, rgba(96,165,250,.2) 0%, rgba(96,165,250,.08) 30%, rgba(247,249,252,0) 70%);
+      pointer-events:none;
+      z-index:0;
+    }
+    a{text-decoration:none;color:inherit}
+    img,video{max-width:100%;display:block}
+
+    .navbar{
+      position:relative;
+      z-index:1;
+      background:rgba(255,255,255,.92);
+      border-bottom:1px solid var(--hairline);
+      backdrop-filter:blur(10px);
+    }
+    .nav-inner{
+      max-width:1100px;
+      margin:auto;
+      padding:18px 20px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+    }
+    .logo{
+      font-size:24px;
+      font-weight:600;
+      letter-spacing:-.4px;
+    }
+    .logo span{color:var(--primary)}
+    .nav-toggle{
+      display:none;
+      align-items:center;
+      justify-content:center;
+      width:42px;
+      height:42px;
+      border:1px solid var(--hairline-strong);
+      border-radius:var(--radius-md);
+      background:var(--surface-card);
+      color:var(--ink);
+      font-size:20px;
+      cursor:pointer;
+    }
+    .nav-links{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+    .nav-links a{
+      padding:10px 16px;
+      border-radius:var(--radius-md);
+      background:var(--surface-card);
+      border:1px solid var(--hairline-strong);
+      font-weight:500;
+      font-size:14px;
+      transition:background .2s ease,border-color .2s ease;
+    }
+    .nav-links a:hover{
+      background:var(--surface-elevated);
+      border-color:var(--primary);
+    }
+    .btn{
+      background:var(--primary);
+      color:white;
+      padding:13px 22px;
+      border-radius:var(--radius-md);
+      font-weight:600;
+      display:inline-block;
+      border:1px solid transparent;
+    }
+    .btn.secondary{
+      background:var(--surface-elevated);
+      color:var(--ink);
+      border:1px solid var(--hairline-strong);
+    }
+
+    .hero{
+      max-width:1180px;
+      margin:auto;
+      padding:75px 20px 50px;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:50px;
+      align-items:center;
+    }
+    .badge{
+      display:inline-block;
+      background:var(--surface-elevated);
+      color:var(--ink);
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid var(--hairline-strong);
+      font-weight:600;
+      font-size:11px;
+      letter-spacing:.88px;
+      text-transform:uppercase;
+      margin-bottom:18px;
+    }
+    h1{
+      font-size:56px;
+      line-height:1.05;
+      letter-spacing:-1.68px;
+      font-weight:500;
+      margin-bottom:20px;
+    }
+    .hero p{
+      font-size:19px;
+      color:var(--body);
+      margin-bottom:26px;
+    }
+    .actions{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      margin-bottom:22px;
+    }
+    .trust-line{
+      display:flex;
+      gap:15px;
+      flex-wrap:wrap;
+      color:var(--body);
+      font-size:14px;
+      font-weight:500;
+    }
+
+    .mockup-wrap{
+      position:relative;
+      animation:float 4s ease-in-out infinite;
+    }
+    .mockup{
+      position:relative;
+      background:var(--canvas-deep);
+      border:1px solid var(--hairline);
+      border-radius:var(--radius-xl);
+      padding:20px;
+      overflow:hidden;
+    }
+    .mockup::before{
+      content:"";
+      position:absolute;
+      inset:18% 18%;
+      background:radial-gradient(circle, rgba(96,165,250,.24) 0%, rgba(96,165,250,.12) 36%, rgba(255,255,255,0) 74%);
+      pointer-events:none;
+    }
+    .mockup::after{
+      content:"";
+      position:absolute;
+      inset:20px;
+      border-radius:12px;
+      background:
+        linear-gradient(var(--surface-card),var(--surface-card)) top left/calc(50% - 8px) calc(50% - 8px) no-repeat,
+        linear-gradient(var(--surface-card),var(--surface-card)) top right/calc(50% - 8px) calc(50% - 8px) no-repeat,
+        linear-gradient(var(--surface-card),var(--surface-card)) bottom left/calc(50% - 8px) calc(50% - 8px) no-repeat,
+        linear-gradient(var(--surface-card),var(--surface-card)) bottom right/calc(50% - 8px) calc(50% - 8px) no-repeat;
+      opacity:.95;
+      pointer-events:none;
+    }
+    .mockup img{
+      position:relative;
+      z-index:1;
+      border-radius:22px;
+      width:100%;
+    }
+    .float-badge{
+      position:absolute;
+      background:var(--surface-card);
+      border:1px solid var(--hairline-strong);
+      border-radius:var(--radius-lg);
+      padding:13px 16px;
+      font-weight:600;
+      font-size:14px;
+    }
+    .float-badge.one{top:22px;left:-15px}
+    .float-badge.two{bottom:25px;right:-14px}
+    .float-badge.three{top:50%;right:-20px}
+
+    @keyframes float{
+      0%,100%{transform:translateY(0)}
+      50%{transform:translateY(-12px)}
+    }
+
+    section{
+      max-width:1180px;
+      margin:auto;
+      padding:55px 20px;
+    }
+    .section-title{
+      text-align:center;
+      max-width:720px;
+      margin:0 auto 36px;
+    }
+    .section-title h2{
+      font-size:44px;
+      font-weight:500;
+      letter-spacing:-1px;
+      margin-bottom:10px;
+    }
+    .section-title p{
+      color:var(--body);
+      font-size:18px;
+    }
+
+    .proof{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:18px;
+    }
+    .proof-card,.card{
+      background:var(--surface-card);
+      border:1px solid var(--hairline);
+      border-radius:var(--radius-xl);
+      padding:24px;
+    }
+    .proof-card strong{
+      display:block;
+      font-size:28px;
+      margin-bottom:4px;
+    }
+    .proof-card span{color:var(--body);font-weight:500}
+
+    .video-grid{
+      display:grid;
+      grid-template-columns:1.15fr .85fr;
+      gap:34px;
+      align-items:center;
+    }
+    .video-box{
+      background:var(--surface-card);
+      padding:14px;
+      border-radius:var(--radius-xl);
+      border:1px solid var(--hairline);
+    }
+    video{
+      width:100%;
+      border-radius:var(--radius-lg);
+      background:#000;
+    }
+    .features{
+      display:grid;
+      gap:12px;
+    }
+    .feature{
+      background:var(--surface-card);
+      border:1px solid var(--hairline);
+      padding:15px 17px;
+      border-radius:var(--radius-xl);
+      font-weight:600;
+      color:var(--body);
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:18px;
+    }
+    .card h3{
+      font-size:20px;
+      margin-bottom:8px;
+    }
+    .card p{color:var(--body)}
+
+    .preview-gallery{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:18px;
+      max-width:980px;
+      margin:auto;
+    }
+    .preview{
+      position:relative;
+      background:var(--surface-card);
+      border:1px solid var(--hairline);
+      border-radius:var(--radius-xl);
+      padding:18px;
+    }
+    .preview img{
+      border-radius:var(--radius-lg);
+      width:100%;
+    }
+
+    .pricing{
+      max-width:760px;
+      margin:auto;
+      position:relative;
+      overflow:hidden;
+      background:linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+      color:var(--ink);
+      border-radius:var(--radius-xl);
+      padding:42px 38px;
+      text-align:center;
+      border:1px solid rgba(29,78,216,.18);
+      box-shadow:0 24px 60px rgba(29,78,216,.12);
+    }
+    .pricing::before{
+      content:"";
+      position:absolute;
+      top:-120px;
+      left:50%;
+      width:320px;
+      height:320px;
+      transform:translateX(-50%);
+      background:radial-gradient(circle, rgba(96,165,250,.24) 0%, rgba(96,165,250,.08) 38%, rgba(255,255,255,0) 72%);
+      pointer-events:none;
+    }
+    .pricing > *{
+      position:relative;
+      z-index:1;
+    }
+    .pricing h2{
+      font-size:42px;
+      line-height:1.08;
+      letter-spacing:-1.2px;
+      font-weight:600;
+    }
+    .pricing .badge{
+      background:#eef4ff;
+      color:var(--primary);
+      border-color:#cfe0ff;
+      box-shadow:0 8px 20px rgba(96,165,250,.14);
+    }
+    .pricing p{color:var(--body)}
+    .price{
+      font-size:62px;
+      line-height:1;
+      font-weight:700;
+      letter-spacing:-2px;
+      color:var(--primary);
+      margin:14px 0 10px;
+      text-shadow:0 10px 24px rgba(96,165,250,.18);
+    }
+    .pricing-list{
+      margin:25px 0;
+      display:grid;
+      gap:12px;
+      text-align:left;
+    }
+    .pricing-list div{
+      background:rgba(255,255,255,.9);
+      border:1px solid #d9e7ff;
+      padding:15px 16px;
+      border-radius:var(--radius-lg);
+      font-weight:600;
+      box-shadow:0 8px 18px rgba(15,23,42,.04);
+    }
+    .pricing .razorpay-embed-btn{
+      margin-top:14px;
+      display:flex;
+      justify-content:center;
+    }
+
+    details{
+      background:var(--surface-card);
+      border:1px solid var(--hairline);
+      border-radius:var(--radius-xl);
+      padding:18px 20px;
+      margin-bottom:12px;
+    }
+    summary{font-weight:600;cursor:pointer}
+    details p{color:var(--body);margin-top:10px}
+
+    .sticky-buy{
+      position:fixed;
+      left:50%;
+      bottom:18px;
+      transform:translateX(-50%);
+      width:calc(100% - 30px);
+      max-width:850px;
+      background:rgba(255,255,255,.96);
+      border:1px solid var(--hairline-strong);
+      border-radius:var(--radius-xl);
+      padding:12px 14px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:15px;
+      z-index:200;
+      backdrop-filter:blur(10px);
+      box-shadow:0 18px 45px rgba(15,23,42,.08);
+    }
+    .sticky-buy strong{display:block}
+    .sticky-buy span{color:var(--body);font-size:14px}
+
+    footer{
+      text-align:center;
+      padding:40px 20px 95px;
+      color:var(--body);
+      border-top:1px solid var(--hairline);
+    }
+
+    @media(max-width:900px){
+      .hero,.video-grid{grid-template-columns:1fr}
+      h1{font-size:42px}
+      .proof,.grid{grid-template-columns:1fr 1fr}
+      .preview-gallery{grid-template-columns:1fr}
+      .float-badge.three{display:none}
+    }
+    @media(max-width:640px){
+      .nav-inner{
+        flex-wrap:wrap;
+        align-items:center;
+        justify-content:space-between;
+      }
+      .nav-toggle{
+        display:flex;
+      }
+      .nav-links{
+        display:none;
+        width:100%;
+        justify-content:flex-start;
+        flex-direction:column;
+        align-items:stretch;
+        padding-top:8px;
+      }
+      .nav-links.is-open{
+        display:flex;
+      }
+      .nav-links a{
+        width:100%;
+        text-align:center;
+      }
+    }
+    @media(max-width:560px){
+      .proof,.grid{grid-template-columns:1fr}
+      .sticky-buy{
+        align-items:flex-start;
+        flex-direction:column;
+      }
+      .sticky-buy .btn{width:100%;text-align:center}
+      h1{font-size:36px}
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="navbar">
+  <div class="nav-inner">
+    <div class="logo">Tech <span>Treasure</span></div>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation">☰</button>
+    <nav class="nav-links" id="site-nav">
+      <a href="../index.html">Home</a>
+      <a href="./index.html">Video Bundle</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div>
+    <div class="badge">Digital Product • Instant Access</div>
+
+    <h1>2000+ 2D Animated Stories Bundle</h1>
+
+    <p>
+      One premium bundle packed with animated story content for YouTube Shorts,
+      Instagram Reels, Facebook videos, kids stories, moral stories, and faceless content creators.
+    </p>
+
+    <div class="actions">
+      <a href="#buy" class="btn">Get Instant Access</a>
+      <a href="#sample" class="btn secondary">Watch Preview</a>
+    </div>
+
+    <div class="trust-line">
+      <span>✅ Instant Download</span>
+      <span>✅ Organized Files</span>
+      <span>✅ One-Time Payment</span>
+    </div>
+  </div>
+
+  <div class="mockup-wrap">
+    <div class="float-badge one">⭐⭐⭐⭐⭐<br>Creator Friendly</div>
+    <div class="float-badge two">2000+ Assets</div>
+    <div class="float-badge three">Instant Access</div>
+
+    <div class="mockup">
+      <img src="header.png" alt="2000+ 2D Animated Stories Bundle Mockup" fetchpriority="high">
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="proof">
+    <div class="proof-card">
+      <strong>2000+</strong>
+      <span>Story Assets</span>
+    </div>
+    <div class="proof-card">
+      <strong>HD</strong>
+      <span>Quality Files</span>
+    </div>
+    <div class="proof-card">
+      <strong>1x</strong>
+      <span>One-Time Payment</span>
+    </div>
+    <div class="proof-card">
+      <strong>Fast</strong>
+      <span>Content Creation</span>
+    </div>
+  </div>
+</section>
+
+<section id="sample">
+  <div class="section-title">
+    <h2>What You Get</h2>
+    <p>Watch the sample video and see the type of animated story content included inside the bundle.</p>
+  </div>
+
+  <div class="video-grid">
+    <div class="video-box">
+      <video id="bundle-video" autoplay muted loop playsinline controls preload="metadata" poster="header.png">
+        <source src="./video.mp4" type="video/mp4">
+        Your browser does not support video.
+      </video>
+    </div>
+
+    <div class="features">
+      <div class="feature">✅ 2000+ 2D animated story assets</div>
+      <div class="feature">✅ Village, school & moral stories</div>
+      <div class="feature">✅ Useful for Shorts, Reels & YouTube</div>
+      <div class="feature">✅ Organized folders for easy use</div>
+      <div class="feature">✅ Great for faceless content pages</div>
+      <div class="feature">✅ Ready-to-use digital download</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-title">
+    <h2>Why This Bundle?</h2>
+    <p>Built for creators who want to publish faster without creating every visual from zero.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>⚡ Save Time</h3>
+      <p>No need to search or create story visuals again and again.</p>
+    </div>
+    <div class="card">
+      <h3>📦 Organized</h3>
+      <p>Keep your content workflow simple with sorted digital files.</p>
+    </div>
+    <div class="card">
+      <h3>🎬 Creator Ready</h3>
+      <p>Use it for storytelling videos, shorts, reels, and content pages.</p>
+    </div>
+    <div class="card">
+      <h3>💰 One-Time Buy</h3>
+      <p>Pay once and use the bundle for your content projects.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-title">
+    <h2>Bundle Preview</h2>
+    <p>A clean preview of your digital product. Replace only the image and video to launch fast.</p>
+  </div>
+
+  <div class="preview-gallery">
+    <div class="preview">
+      <img src="header.png" alt="Digital bundle preview 1">
+    </div>
+    <div class="preview">
+      <img src="img2.jpg" alt="Digital bundle preview 2">
+    </div>
+  </div>
+</section>
+
+<section id="buy">
+  <div class="pricing">
+    <div class="badge">Launch Offer</div>
+    <h2>Get Full Bundle Today</h2>
+    <div class="price">₹99</div>
+    <p>Change this price anytime according to your offer.</p>
+
+    <div class="pricing-list">
+      <div>✅ 2000+ 2D animated story assets</div>
+      <div>✅ Instant digital delivery</div>
+      <div>✅ Sample video preview included</div>
+      <div>✅ Future product expansion ready</div>
+    </div>
+
+    <div class="razorpay-embed-btn" data-url="https://pages.razorpay.com/pl_TAC0DcKjWKwwpf/view" data-text="Get now" data-color="#528FF0" data-size="small">
+      <script>
+        (function(){
+          var d=document; var x=!d.getElementById('razorpay-embed-btn-js')
+          if(x){ var s=d.createElement('script'); s.defer=!0;s.id='razorpay-embed-btn-js';
+          s.src='https://cdn.razorpay.com/static/embed_btn/bundle.js';d.body.appendChild(s);} else{var rzp=window['__rzp__'];
+          rzp && rzp.init && rzp.init()}})();
+      </script>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-title">
+    <h2>FAQ</h2>
+  </div>
+
+  <details>
+    <summary>Is this a physical product?</summary>
+    <p>No. This is a digital product bundle.</p>
+  </details>
+
+  <details>
+    <summary>Can I use it for YouTube and Reels?</summary>
+    <p>Yes, it is designed for creators making story videos, shorts, reels, and faceless content.</p>
+  </details>
+
+  <details>
+    <summary>How will I get the bundle?</summary>
+    <p>You can connect the Buy Now button to WhatsApp, Razorpay, Gumroad, Google Drive, or any payment/download system.</p>
+  </details>
+</section>
+
+<div class="sticky-buy">
+  <div>
+    <strong>2000+ 2D Animated Stories Bundle</strong>
+    <span>⭐⭐⭐⭐⭐ Instant Digital Access</span>
+  </div>
+  <a href="#buy" class="btn">Buy Now</a>
+</div>
+
+<footer>
+  © 2026 Tech Treasure. Digital products for creators.
+</footer>
+
+<script>
+  const navToggle = document.querySelector('.nav-toggle');
+  const siteNav = document.getElementById('site-nav');
+  const bundleVideo = document.getElementById('bundle-video');
+
+  if (navToggle && siteNav) {
+    navToggle.addEventListener('click', () => {
+      const isOpen = siteNav.classList.toggle('is-open');
+      navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+  }
+
+  if (bundleVideo) {
+    // Force muted autoplay on initial load across browsers.
+    bundleVideo.defaultMuted = true;
+    bundleVideo.muted = true;
+
+    const playPreview = () => {
+      bundleVideo.play().catch(() => {
+        // Ignore autoplay blocks; controls remain available for manual play.
+      });
+    };
+
+    if (bundleVideo.readyState >= 2) {
+      playPreview();
+    } else {
+      bundleVideo.addEventListener('loadeddata', playPreview, { once: true });
+    }
+  }
+</script>
+
+</body>
+</html>
